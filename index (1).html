@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 반 랜덤 학생 뽑기</title>
+<style>
+body{font-family:sans-serif;background:linear-gradient(135deg,#52b788,#d8f3dc);margin:0;padding:20px}
+.wrap{max-width:1000px;margin:auto;background:#fff;border-radius:20px;padding:20px}
+textarea{width:100%;height:160px;font-size:18px}
+button{font-size:24px;padding:12px 20px;margin:8px}
+#result{font-size:64px;font-weight:bold;text-align:center;margin:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🌿 우리 반 랜덤 학생 뽑기</h1>
+<textarea id="names" placeholder="이름을 붙여넣으세요"></textarea><br>
+<button onclick="registerNames()">명단 등록</button>
+<button onclick="pick()">학생 뽑기</button>
+<button onclick="resetAll()">초기화</button>
+<div id="info"></div>
+<div id="result">학생을 등록하세요</div>
+<h2>🏆 뽑힌 학생</h2>
+<ol id="history"></ol>
+</div>
+<script>
+let all=[], remain=[], picked=[];
+function registerNames(){
+ const t=document.getElementById('names').value;
+ all=t.split(/[\n\t,]+/).map(v=>v.trim()).filter(Boolean);
+ remain=[...all]; picked=[];
+ document.getElementById('history').innerHTML='';
+ update();
+}
+function update(){
+ document.getElementById('info').innerText=`등록 ${all.length}명 | 남은 ${remain.length}명`;
+}
+function pick(){
+ if(remain.length===0){alert('모두 뽑았습니다');return;}
+ let box=document.getElementById('result');
+ let i=setInterval(()=>{
+  box.innerText=remain[Math.floor(Math.random()*remain.length)];
+ },80);
+ setTimeout(()=>{
+  clearInterval(i);
+  let idx=Math.floor(Math.random()*remain.length);
+  let w=remain.splice(idx,1)[0];
+  picked.push(w);
+  box.innerText='🎉 '+w+' 🎉';
+  document.getElementById('history').innerHTML=picked.map((n,i)=>`<li>${i+1}. ${n}</li>`).join('');
+  update();
+ },2500);
+}
+function resetAll(){remain=[...all];picked=[];document.getElementById('history').innerHTML='';update();}
+</script>
+</body></html>
